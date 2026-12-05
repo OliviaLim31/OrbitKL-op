@@ -268,6 +268,7 @@ th{color:var(--ink3)}
           <dt><kbd>Z</kbd> · <kbd>X</kbd></dt><dd>Hold to move the timeline forward · back</dd>
           <dt>Drag ↺ ↻ · + −</dt><dd>Rotate · zoom (scroll on + − zooms too)</dd>
           <dt>Two fingers</dt><dd>Pinch to zoom, drag to rotate and tilt</dd>
+          <dt>Rings</dt><dd>Stations and hubs: queue against capacity. Car parks: how full. Gates, bus stops, walk-outs: crowding around them</dd>
         </dl>
       </div>
       <div class="timeline">
@@ -330,11 +331,6 @@ th{color:var(--ink3)}
     </aside>
 
     <aside class="col" aria-label="Plan and context">
-      <section class="card">
-        <h2>Network view <span class="muted">tap a place to fly there</span></h2>
-        <svg id="mini" viewBox="-1250 -1150 2450 2000" role="img" aria-label="Top-down map of KL Sports City with gates, stations, hubs, car parks, bus stops and schools"></svg>
-        <div class="minikey">Ring colour: stations and hubs show their queue against capacity; gates, car parks, walk-outs and bus stops show the crowding around them, on the heatmap's scale.</div>
-      </section>
       <section class="card">
         <h2>Release plan <span class="state" id="planState"></span></h2>
         <div id="planBody"></div>
@@ -749,7 +745,7 @@ function buildPlaces(g, D) {
 
 /* mini map */
 function drawMini() {
-  const D = OKL.data, g = OKL.geo; if (!D) return;
+  const D = OKL.data, g = OKL.geo; if (!D || !document.getElementById('mini')) return;  /* the network view card was removed: the 3D map covers it */
   const S = OKL.sim, R = S.modes[OKL.mode], t = OKL.t;
   const pl = p => { let s = ''; for (let i = 0; i < p.length; i += 2) s += (i ? ' ' : '') + p[i] + ',' + p[i + 1]; return s; };
   const fills = {g: '#183020', p: '#2a3038', e: '#3a2a4c', w: '#163450'};

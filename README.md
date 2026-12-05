@@ -8,7 +8,7 @@ Live page: https://claude.ai/artifact/1sQeJ2agjSJ5irFshB2KVu
 
 - **3D map (first screen):** real OpenStreetMap buildings, roads, the LRT line, Gates A–E and car parks; day/night lighting that follows the simulated clock; and a congestion heatmap.
 - **Timeline:** 15:00–02:00 with event marks (gates open, sunset, show, end, last train). Use play, drag, or hold Z / X.
-- **Places:** stations, hubs, gates, car parks, walk-outs, nearby bus stops, MRANTI Park and Park N' Ride. Each has a ring coloured by load. Click any label, or use "More places…", to fly there.
+- **Places:** stations, hubs, gates, car parks, walk-outs, nearby bus stops, MRANTI Park and Park N' Ride. Each has a ring coloured by load. Click any label on the map, or use "More places…", to fly there.
 - **Below the map:**
   - key figures
   - station and hub charts
