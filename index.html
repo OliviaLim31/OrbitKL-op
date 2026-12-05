@@ -304,6 +304,7 @@ th{color:var(--ink3)}
           <dt><kbd>R</kbd> <kbd>F</kbd></dt><dd>Tilt</dd>
           <dt><kbd>+</kbd> <kbd>−</kbd></dt><dd>Zoom</dd>
           <dt><kbd>N</kbd> · <kbd>T</kbd></dt><dd>Face north · 2D/3D</dd>
+          <dt><kbd>U</kbd></dt><dd>Back to the overview</dd>
           <dt><kbd>H</kbd> · <kbd>O</kbd></dt><dd>Heatmap on/off · idle rotation</dd>
           <dt><kbd>PgUp</kbd> <kbd>PgDn</kbd></dt><dd>Raise or lower the camera</dd>
           <dt><kbd>Space</kbd></dt><dd>Play or pause the timeline</dd>
@@ -957,10 +958,10 @@ OKL.goto = id => {
 
 /* views and timeline marks */
 const VIEWS = [['overview','Overview'],['stadium','Stadium & gates'],['bj','Bukit Jalil LRT'],['eh','Endah Parade'],['hub','Shuttle hub'],['sp','Sri Petaling'],['schools','Schools'],['top','Top']];
-$('#views').innerHTML = VIEWS.map(([k, l]) => `<button class="chip" type="button" data-v="${k}" aria-pressed="${k === 'overview'}">${l}</button>`).join('') +
+$('#views').innerHTML = VIEWS.map(([k, l]) => `<button class="chip" type="button" data-v="${k}" aria-pressed="${k === 'overview'}"${k === 'overview' ? ' title="Back to the overview (U)" aria-keyshortcuts="U"' : ''}>${l}</button>`).join('') +
   '<select class="chip" id="goto" aria-label="Go to a place"><option value="">More places…</option></select>';
 $('#views').addEventListener('click', e => { const b = e.target.closest('button.chip'); if (b && OKL.fly) OKL.fly(b.dataset.v); });
-$('#goto').addEventListener('change', e => { const v = e.target.value; if (v) OKL.goto(v); e.target.value = ''; });
+$('#goto').addEventListener('change', e => { const v = e.target.value; if (v) OKL.goto(v); e.target.value = ''; e.target.blur(); });
 OKL.markView = v => { for (const b of document.querySelectorAll('.chip')) b.setAttribute('aria-pressed', b.dataset.v === v); };
 /* timeline positions follow the slider thumb's travel (inset by half a thumb at each end) */
 const tlPos = t => `calc(8px + (100% - 16px) * ${(t / T).toFixed(5)})`;
@@ -1099,6 +1100,9 @@ $('#mWith').addEventListener('click', () => setMode('with'));
 $('#mWithout').addEventListener('click', () => setMode('without'));
 $('#approve').addEventListener('click', () => setMode(OKL.mode === 'with' ? 'without' : 'with'));
 $('#time').addEventListener('input', e => { OKL.t = +e.target.value; render(); });
+/* after a mouse or touch drag the slider gives the keyboard back, so the map keys keep working */
+$('#time').addEventListener('pointerup', () => $('#time').blur());
+$('#time').addEventListener('keydown', e => { if (/^(Arrow|Page|Home$|End$)/.test(e.key)) e.preventDefault(); });  /* arrows move the map, Z / X move time */
 {
   const tr = $('#time'), tip = $('#tip');
   tr.addEventListener('pointermove', e => {
@@ -1116,7 +1120,7 @@ const playIcon = () => {
 };
 $('#play').addEventListener('click', () => { OKL.playing = !OKL.playing; playIcon(); });
 addEventListener('keydown', e => {
-  if (e.code !== 'Space' || /INPUT|TEXTAREA|BUTTON|SUMMARY/.test(e.target.tagName) || e.target.closest('[role=button]')) return;
+  if (e.code !== 'Space' || /TEXTAREA|BUTTON|SUMMARY|SELECT/.test(e.target.tagName) || (e.target.tagName === 'INPUT' && e.target.type !== 'range') || e.target.closest('[role=button]')) return;
   e.preventDefault(); OKL.playing = !OKL.playing; playIcon();
 });
 /* hold Z to move the timeline forward, X to move it back (speeds up the longer you hold) */
@@ -1985,7 +1989,7 @@ compass.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' 
 const tiltR = document.getElementById('tiltR');
 let tiltDrag = false;
 tiltR.addEventListener('pointerdown', () => { tiltDrag = true; });
-tiltR.addEventListener('pointerup', () => { tiltDrag = false; });
+tiltR.addEventListener('pointerup', () => { tiltDrag = false; tiltR.blur(); });
 tiltR.addEventListener('input', () => { phiTo = null; orbit(0, 0, +tiltR.value * Math.PI / 180); navMove(); });
 const twoD = document.getElementById('twoD'), twoDTxt = document.getElementById('twoDTxt');
 let last3D = 0.85;
@@ -2014,13 +2018,15 @@ document.getElementById('keysClose').addEventListener('click', () => { setKeys(f
 document.addEventListener('pointerdown', e => { if (!keysBox.hidden && !keysBox.contains(e.target) && !keysBtn.contains(e.target)) setKeys(false); });
 const KEY = {w: 'fwd', arrowup: 'fwd', s: 'back', arrowdown: 'back', a: 'left', arrowleft: 'left', d: 'right', arrowright: 'right',
   q: 'rotL', e: 'rotR', r: 'tiltUp', f: 'tiltDn', '=': 'zIn', '+': 'zIn', '-': 'zOut', '_': 'zOut', pageup: 'up', pagedown: 'down'};
-const typing = el => el && (/^(INPUT|SELECT|TEXTAREA)$/.test(el.tagName) || el.isContentEditable);
+/* text fields and menus keep their keys; sliders (timeline, tilt) do not, so the map keys always work */
+const typing = el => el && (/^(SELECT|TEXTAREA)$/.test(el.tagName) || (el.tagName === 'INPUT' && el.type !== 'range') || el.isContentEditable);
 addEventListener('keydown', e => {
   if (e.ctrlKey || e.metaKey || typing(e.target)) return;
   const k = e.key.toLowerCase();
   if (k === '?') { keysBtn.click(); return; }
   if (k === 'escape' && !keysBox.hidden) { keysBtn.click(); return; }
   if (k === 'n') { headingTo = 0; navMove(); return; }
+  if (k === 'u') { O.fly('overview'); return; }
   if (k === 't') { toggle2D(); return; }
   if (k === 'h') { toggleHeat(); return; }
   if (k === 'o') { spinBtn.click(); return; }
