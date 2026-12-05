@@ -41,7 +41,7 @@
   "nodes": {
     "bj": {
       "name": "Bukit Jalil LRT",
-      "svc": 330,
+      "svc": 350,
       "cap": 6000,
       "walk": 8
     },
@@ -91,8 +91,14 @@
       "sp": 0.0743
     },
     "with": {
-      "bj": 0.88,
-      "sp": 0.12
+      "N": {
+        "bj": 0.8,
+        "sp": 0.2
+      },
+      "S": {
+        "bj": 1,
+        "sp": 0
+      }
     }
   },
   "commuters": {
@@ -147,5 +153,9 @@
     "Puchong": 0.13,
     "Petaling Jaya": 0.11,
     "Elsewhere": 0.35
+  },
+  "line": {
+    "trainCap": 1200,
+    "cityShareDirect": 0.5
   }
 }

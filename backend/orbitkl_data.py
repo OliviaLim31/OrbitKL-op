@@ -156,4 +156,5 @@ def build_scenario(night: dict[str, Any], event: dict[str, Any], base: dict[str,
         "carParks": _v(base, "carParks"),
         "waves": _v(base, "waves"), "waveShare": _v(base, "waveShare"),
         "destinations": _v(base, "destinations"),
+        "line": _v(base, "line"),
     }
