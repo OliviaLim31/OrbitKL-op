@@ -1,0 +1,177 @@
+{
+  "about": "Real nights at TM Stadium Nasional, Bukit Jalil, measured from data.gov.my Rapid Rail daily origin-destination ridership. Taken from the OrbitKL backend (app/db/real_events.py, golden runs). For each nearby station: trips starting there that day (not ending at Bukit Jalil, aggregate rows excluded) against the median of the 28 days around it. Daily data: it gives how many people took the train, not what time.",
+  "dataset_page": "https://data.gov.my/data-catalogue/ridership_od_rapidrail_daily",
+  "nights": [
+    {
+      "event": "Coldplay, Music of the Spheres, 22 Nov 2023",
+      "date": "2023-11-22",
+      "weekday": "Wednesday",
+      "attendance": 81812,
+      "attendance_note": "81,812 tickets sold; news reported over 75,000 in the stadium",
+      "end_note": "Show started at 9pm and ran about two hours; Rapid KL ran trains until 1am",
+      "weather_note": "Rain through the evening, about 0.8 mm an hour at the exit (Open-Meteo archive)",
+      "rail_exits": 34465,
+      "rail_share": 0.421,
+      "stations": [
+        {
+          "station": "Bukit Jalil",
+          "code": "SP17",
+          "node": "SP31",
+          "trips_on_night": 34017,
+          "trips_normal_day": 2650,
+          "extra_trips": 31367
+        },
+        {
+          "station": "Sri Petaling",
+          "code": "SP18",
+          "node": "SP30",
+          "trips_on_night": 3723,
+          "trips_normal_day": 1204,
+          "extra_trips": 2518
+        },
+        {
+          "station": "Sungai Besi",
+          "code": "SP16",
+          "node": "SP30",
+          "trips_on_night": 892,
+          "trips_normal_day": 679,
+          "extra_trips": 212
+        },
+        {
+          "station": "Awan Besar",
+          "code": "SP19",
+          "node": "SP29",
+          "trips_on_night": 2074,
+          "trips_normal_day": 1880,
+          "extra_trips": 194
+        },
+        {
+          "station": "Alam Sutera",
+          "code": "SP21",
+          "node": "SP29",
+          "trips_on_night": 1224,
+          "trips_normal_day": 1118,
+          "extra_trips": 106
+        },
+        {
+          "station": "Muhibbah",
+          "code": "SP20",
+          "node": "SP29",
+          "trips_on_night": 1577,
+          "trips_normal_day": 1508,
+          "extra_trips": 68
+        },
+        {
+          "station": "Bandar Tasik Selatan",
+          "code": "SP15",
+          "node": "KB04_SHUTTLE",
+          "trips_on_night": 4378,
+          "trips_normal_day": 4548,
+          "extra_trips": 0
+        }
+      ],
+      "dataset": "https://storage.data.gov.my/transportation/rail/rapidrail_2023_daily.parquet",
+      "sources": [
+        {
+          "label": "The Star: over 75,000 fans",
+          "url": "https://www.thestar.com.my/lifestyle/entertainment/2023/11/23/coldplay-thrills-over-75000-fans-at-kl-concert-chris-martin-recites-pantun-in-bahasa-malaysia"
+        },
+        {
+          "label": "theSun: 81,812 tickets sold",
+          "url": "https://thesun.my/style-life/going-viral/coldplay-s-concert-at-bukit-jalil-stadium-grossed-rm519-million-from-81812-tickets-sold-in-one-night-their-most-attended-concert-ever-PE12077822"
+        },
+        {
+          "label": "Live Nation event guide: 9pm start",
+          "url": "https://www.livenation.my/coldplay-kl-eventguide"
+        }
+      ]
+    },
+    {
+      "event": "Blackpink, Born Pink, 4 Mar 2023",
+      "date": "2023-03-04",
+      "weekday": "Saturday",
+      "attendance": 60000,
+      "attendance_note": "About 60,000 according to news reports; no official count was published",
+      "end_note": "Show ran from about 8.25pm to 10.15pm",
+      "weather_note": "Dry evening, about 25°C (Open-Meteo archive)",
+      "rail_exits": 18492,
+      "rail_share": 0.308,
+      "stations": [
+        {
+          "station": "Bukit Jalil",
+          "code": "SP17",
+          "node": "SP31",
+          "trips_on_night": 22073,
+          "trips_normal_day": 3581,
+          "extra_trips": 18492
+        },
+        {
+          "station": "Sri Petaling",
+          "code": "SP18",
+          "node": "SP30",
+          "trips_on_night": 1398,
+          "trips_normal_day": 1680,
+          "extra_trips": 0
+        },
+        {
+          "station": "Sungai Besi",
+          "code": "SP16",
+          "node": "SP30",
+          "trips_on_night": 1346,
+          "trips_normal_day": 1771,
+          "extra_trips": 0
+        },
+        {
+          "station": "Awan Besar",
+          "code": "SP19",
+          "node": "SP29",
+          "trips_on_night": 1665,
+          "trips_normal_day": 2119,
+          "extra_trips": 0
+        },
+        {
+          "station": "Muhibbah",
+          "code": "SP20",
+          "node": "SP29",
+          "trips_on_night": 1056,
+          "trips_normal_day": 1466,
+          "extra_trips": 0
+        },
+        {
+          "station": "Alam Sutera",
+          "code": "SP21",
+          "node": "SP29",
+          "trips_on_night": 816,
+          "trips_normal_day": 1235,
+          "extra_trips": 0
+        },
+        {
+          "station": "Bandar Tasik Selatan",
+          "code": "SP15",
+          "node": "KB04_SHUTTLE",
+          "trips_on_night": 5318,
+          "trips_normal_day": 5541,
+          "extra_trips": 0
+        }
+      ],
+      "dataset": "https://storage.data.gov.my/transportation/rail/rapidrail_2023_daily.parquet",
+      "sources": [
+        {
+          "label": "The Star: an estimated 60,000 people",
+          "url": "https://www.thestar.com.my/lifestyle/entertainment/2023/03/06/hannah-yeoh-attends-blackpink039s-bukit-jalil-concert-praises-fans-for-orderly-behaviour"
+        },
+        {
+          "label": "Malay Mail: fans arrive at Bukit Jalil",
+          "url": "https://www.malaymail.com/news/showbiz/2023/03/04/blinks-are-all-systems-go-for-a-fabulous-blackpink-concert-some-arriving-as-early-as-7am-at-bukit-jalil/57946"
+        }
+      ]
+    }
+  ],
+  "used_in_control_centre": {
+    "night": "2023-11-22",
+    "LRT share": "(31,367 Bukit Jalil + 2,518 Sri Petaling) / (81,812 tickets x 0.95 assumed turnout) = 0.436",
+    "without-plan split": "Bukit Jalil 0.9257, Sri Petaling 0.0743",
+    "everyday riders": "normal-day departures: Bukit Jalil 2,650, Sri Petaling 1,204; 45% assumed to fall between 15:00 and 02:00",
+    "estimated, not measured": "turnout 95%, gate opening 17:00, the other mode shares, transfer shares and deadlines, station and gate capacities"
+  }
+}
