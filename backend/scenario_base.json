@@ -1,0 +1,33 @@
+{
+  "_about": "Everything in the scenario that does not come from data.gov.my. 'published' values have a source; 'estimate' values are assumptions to replace when better data arrives.",
+  "noShow": {"value": 0.05, "status": "estimate", "note": "Share of ticket holders who do not come"},
+  "answered": {"value": 0.61, "status": "estimate", "note": "Share of buyers who answer the ticket travel survey (the survey is OrbitKL's proposal)"},
+  "flexible": {"value": 0.44, "status": "estimate", "note": "Share of survey answers willing to change exit time or route"},
+  "nonRailModeShare": {"value": {"Shuttle & bus": 0.14, "E-hailing": 0.18, "Car": 0.17, "Walk": 0.05}, "status": "estimate", "note": "Relative split of the fans who do not take the LRT; scaled to fill whatever the measured LRT share leaves"},
+  "lrtTransfer": {
+    "value": {"kj_monorail_kajang": 0.18, "ampang_putrajaya": 0.22, "direct": 0.60},
+    "status": "estimate", "note": "Used only when the night has no measured destination shares (see fetch_real_nights.py)",
+    "deadlines": {"kj_monorail_kajang": "23:30", "ampang_putrajaya": "00:00"},
+    "deadlines_note": "Transfer cut-offs from the 2026 The Weeknd guide; the direct group boards until the last train"
+  },
+  "gateRate": {"value": 95, "status": "estimate", "note": "People per minute through each of the five gates"},
+  "nodes": {"value": {
+    "bj": {"name": "Bukit Jalil LRT", "svc": 330, "cap": 6000, "walk": 8},
+    "sp": {"name": "Sri Petaling LRT", "svc": 300, "cap": 4000, "walk": 14},
+    "hub": {"name": "Event shuttle hub", "svc": {"without": 110, "with": 260}, "cap": 2500, "walk": 5},
+    "eh": {"name": "E-hailing hub, Endah Parade", "svc": {"without": 110, "with": 170}, "cap": 3000, "walk": 14}
+  }, "status": "estimate", "note": "Boarding rates per minute, holding capacities and walking minutes from the gates"},
+  "carExit": {"value": {"without": 80, "with": 80}, "status": "estimate", "note": "Cars per minute leaving onto Jalan Merah Caga and Jalan Barat"},
+  "roadCap": {"value": 110, "status": "estimate", "note": "Vehicles per minute the roads around the stadium carry"},
+  "shuttleShift": {"value": 0.06, "status": "estimate", "note": "Share of LRT riders the plan moves to event shuttles"},
+  "background": {"value": {"officePeak": "18:00", "officeLoad": 0.6, "schoolEnds": ["17:20", "18:20"], "schoolLoad": 0.35}, "status": "estimate", "note": "Office and school traffic on the same roads"},
+  "lrtSplitWith": {"value": {"bj": 0.88, "sp": 0.12}, "status": "estimate", "note": "Station split under the plan"},
+  "commuterEveningShare": {"value": 0.45, "status": "estimate", "note": "Share of a normal day's departures that fall between 15:00 and 02:00"},
+  "carParks": {"value": [
+    {"id": "A", "lots": 150, "hubInPlan": true}, {"id": "B", "lots": 907}, {"id": "C", "lots": 1020},
+    {"id": "D", "lots": 147}, {"id": "E", "lots": 700}, {"id": "F", "lots": 0}
+  ], "status": "published", "note": "Lots per car park, Perbadanan Stadium Malaysia (stadium.gov.my); Car Park F has no published count", "source": "https://stadium.gov.my/index.php/venues/kuala-lumpur-sports-city/infra"},
+  "waves": {"value": [0, 15, 30, 45, 60], "status": "plan", "note": "Minutes after the show ends when each release wave starts"},
+  "waveShare": {"value": [0.26, 0.22, 0.2, 0.17, 0.15], "status": "plan", "note": "Share of the crowd in each wave"},
+  "destinations": {"value": {"KL city & KL Sentral": 0.26, "Cheras": 0.15, "Puchong": 0.13, "Petaling Jaya": 0.11, "Elsewhere": 0.35}, "status": "estimate", "note": "Where fans are heading"}
+}

@@ -1,0 +1,33 @@
+[
+  {
+    "key": "coldplay-kl-2023",
+    "title": "Coldplay, Music of the Spheres",
+    "date": "2023-11-22",
+    "tickets": 81812,
+    "tickets_note": "81,812 tickets sold; news reported over 75,000 in the stadium",
+    "times": {"gatesOpen": "17:00", "showStart": "21:00", "showEnd": "23:00", "lastTrain": "01:00"},
+    "times_note": "Doors 5pm and Coldplay at 9pm (Live Nation event guide); about two hours on stage; Bukit Jalil LRT extended to 1am (Live Nation, The Star)",
+    "weather_note": "Rain through the evening, about 0.8 mm an hour at the exit (Open-Meteo archive)",
+    "sources": [
+      {"label": "theSun: 81,812 tickets sold", "url": "https://thesun.my/style-life/going-viral/coldplay-s-concert-at-bukit-jalil-stadium-grossed-rm519-million-from-81812-tickets-sold-in-one-night-their-most-attended-concert-ever-PE12077822"},
+      {"label": "The Star: over 75,000 fans", "url": "https://www.thestar.com.my/lifestyle/entertainment/2023/11/23/coldplay-thrills-over-75000-fans-at-kl-concert-chris-martin-recites-pantun-in-bahasa-malaysia"},
+      {"label": "Live Nation event guide", "url": "https://www.livenation.my/coldplay-kl-eventguide"},
+      {"label": "The Star: venue selection key to successful concerts", "url": "https://thestar.com.my/metro/metro-news/2023/12/05/venue-selection-key-to-successful-concerts"}
+    ]
+  },
+  {
+    "key": "blackpink-kl-2023",
+    "title": "Blackpink, Born Pink",
+    "date": "2023-03-04",
+    "tickets": 60000,
+    "tickets_note": "About 60,000 according to news reports; no official count was published",
+    "times": {"gatesOpen": null, "showStart": "20:25", "showEnd": "22:15", "lastTrain": "01:00"},
+    "times_note": "Show ran from about 8.25pm to 10.15pm; gate opening time not found (the base scenario's 17:00 is used); public transport ran until 1am (The Rakyat Post)",
+    "weather_note": "Dry evening, about 25°C (Open-Meteo archive)",
+    "sources": [
+      {"label": "The Star: an estimated 60,000 people", "url": "https://www.thestar.com.my/lifestyle/entertainment/2023/03/06/hannah-yeoh-attends-blackpink039s-bukit-jalil-concert-praises-fans-for-orderly-behaviour"},
+      {"label": "Malay Mail: fans arrive at Bukit Jalil", "url": "https://www.malaymail.com/news/showbiz/2023/03/04/blinks-are-all-systems-go-for-a-fabulous-blackpink-concert-some-arriving-as-early-as-7am-at-bukit-jalil/57946"},
+      {"label": "The Rakyat Post: public transport until 1am", "url": "https://www.therakyatpost.com/?p=743631"}
+    ]
+  }
+]

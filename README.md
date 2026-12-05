@@ -37,9 +37,11 @@ Live page: https://claude.ai/artifact/1sQeJ2agjSJ5irFshB2KVu
 
 ## Files
 
-- `index.html`: the whole page (simulation, panels, 3D view with three.js from a CDN).
+- `index.html`: the whole page (simulation, panels, 3D view with three.js from a CDN). On load it reads `data/scenario.json`; if that file is missing it uses its built-in copy of the same scenario.
 - `bukit_jalil_osm.json`: OpenStreetMap extract of Bukit Jalil used for the 3D map.
-- `data/real_nights_bukit_jalil.json`: measured rail figures for Coldplay (22 Nov 2023) and Blackpink (4 Mar 2023), kept for further replays.
+- `data/real_nights_bukit_jalil.json`: measured rail figures for Coldplay (22 Nov 2023) and Blackpink (4 Mar 2023).
+- `data/scenario.json`: the Coldplay scenario, built by the backend.
+- `backend/`: Python scripts that fetch data.gov.my ridership, measure each event night and build `data/scenario.json`. See `backend/README.md`.
 
 ## Run locally
 

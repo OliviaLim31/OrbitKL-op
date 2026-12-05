@@ -44,8 +44,11 @@ button:focus-visible,[tabindex]:focus-visible,summary:focus-visible{outline:2px 
 .kpi em{font-style:normal;color:var(--ink3)}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:10px;padding:10px;align-items:start}
 #cards{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
-.more{align-self:center;margin:8px 0 2px;min-height:36px;padding:0 16px;border-radius:999px;border:1px solid var(--line2);background:var(--panel);color:var(--ink2);cursor:pointer;font-weight:500}
-.more:hover{color:var(--ink)}
+.more{align-self:center;margin:10px 0 4px;min-height:44px;padding:0 22px;border-radius:999px;border:0;background:var(--ink);color:#0a0c10;cursor:pointer;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:10px;box-shadow:0 8px 28px rgba(0,0,0,.45),0 0 0 4px rgba(238,241,245,.08)}
+.more:hover{background:#fff}
+.more .arr{display:inline-block;font-size:16px;animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateY(-2px)}50%{transform:translateY(4px)}}
+@media (prefers-reduced-motion:reduce){.more .arr{animation:none}}
 #details{scroll-margin-top:calc(var(--toph,64px) + 8px)}
 .col{display:flex;flex-direction:column;gap:10px;overflow-y:auto;min-height:0;scrollbar-width:thin;scrollbar-color:#2a313b transparent}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
@@ -67,7 +70,7 @@ button:focus-visible,[tabindex]:focus-visible,summary:focus-visible{outline:2px 
 .chart{position:relative;height:92px;margin-top:4px}
 .chart svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .chart text{fill:var(--ink3);font-size:13px}
-.stage{position:relative;border-radius:12px;overflow:hidden;background:#0d1116;border:1px solid var(--line);margin:10px 10px 0;height:calc(100svh - var(--toph,64px) - 66px);min-height:440px;container-type:size}
+.stage{position:relative;border-radius:12px;overflow:hidden;background:#0d1116;border:1px solid var(--line);margin:10px 10px 0;height:calc(100svh - var(--toph,64px) - 72px);min-height:440px;container-type:size}
 @container (max-height:640px){.nav .tilt{display:none}.nav .grp:last-child{flex-direction:row}.nav .grp:last-child button+button{border-top:0;border-left:1px solid var(--line)}}
 @container (max-height:540px){.pad{display:none}.heatkey .hsub:first-of-type{display:none}}
 
@@ -282,7 +285,7 @@ th{color:var(--ink3)}
         <div class="foot">Map © OpenStreetMap (ODbL) · rail totals for the night: data.gov.my</div>
       </div>
     </section>
-  <button class="more" id="more" type="button">Station loads, release plan and data ↓</button>
+  <button class="more" id="more" type="button">Scroll down for station loads, release plan and data <span class="arr" aria-hidden="true">↓</span></button>
 
   <section class="kpis" id="details" aria-label="Key figures">
     <div class="kpi"><span>In the precinct</span><b id="kPre">–</b><em id="kPreS">inside, queueing and waiting to drive out</em></div>
@@ -325,7 +328,7 @@ th{color:var(--ink3)}
         <summary>Load your own scenario (JSON)</summary>
         <textarea id="scn" spellcheck="false" aria-label="Scenario JSON"></textarea>
         <div class="err" id="scnErr" role="status"></div>
-        <div class="btns"><button id="scnApply" type="button">Apply</button><button id="scnReset" type="button">Reset to sample</button></div>
+        <div class="btns"><button id="scnApply" type="button">Apply</button><button id="scnReset" type="button">Reset</button></div>
         <table id="sumTable"></table>
       </details>
     </aside>
@@ -973,6 +976,7 @@ function tick(now) {
 
 /* scenario JSON */
 const scn = $('#scn');
+let BASE = SAMPLE;
 scn.value = JSON.stringify(SAMPLE, null, 2);
 function validate(P) {
   const num = (v, n, lo, hi) => { if (typeof v !== 'number' || !isFinite(v) || v < lo || v > hi) throw new Error(`${n} must be a number between ${lo} and ${hi}`); };
@@ -996,7 +1000,7 @@ $('#scnApply').addEventListener('click', () => {
   try { const P = validate(JSON.parse(scn.value)); OKL.P = P; OKL.sim = simulate(P); $('#scnErr').textContent = 'Applied.'; renderStatic(); render(); }
   catch (err) { $('#scnErr').textContent = err.message; }
 });
-$('#scnReset').addEventListener('click', () => { OKL.P = JSON.parse(JSON.stringify(SAMPLE)); OKL.sim = simulate(OKL.P); scn.value = JSON.stringify(SAMPLE, null, 2); $('#scnErr').textContent = ''; renderStatic(); render(); });
+$('#scnReset').addEventListener('click', () => { OKL.P = JSON.parse(JSON.stringify(BASE)); OKL.sim = simulate(OKL.P); scn.value = JSON.stringify(BASE, null, 2); $('#scnErr').textContent = ''; renderStatic(); render(); });
 scn.addEventListener('input', () => { $('#scnErr').textContent = ''; });
 
 if (matchMedia('(prefers-reduced-motion: reduce)').matches) OKL.playing = false;
@@ -1007,6 +1011,11 @@ requestAnimationFrame(tick);
 
 (async () => {
   try {
+    /* the scenario built by backend/build_scenario.py from data.gov.my; the built-in copy is the fallback */
+    try {
+      const sr = await fetch('data/scenario.json');
+      if (sr.ok) { const P = validate(await sr.json()); BASE = JSON.parse(JSON.stringify(P)); OKL.P = P; OKL.sim = simulate(P); scn.value = JSON.stringify(P, null, 2); renderStatic(); render(); }
+    } catch (err) { console.warn('data/scenario.json not used:', err.message); }
     const res = await fetch('bukit_jalil_osm.json');
     if (!res.ok) throw new Error('HTTP ' + res.status);
     const rd = res.body.getReader(), chunks = []; let got = 0;
