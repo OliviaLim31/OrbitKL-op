@@ -9,6 +9,7 @@ Live page: https://claude.ai/artifact/1sQeJ2agjSJ5irFshB2KVu
 - **3D map (first screen):** real OpenStreetMap buildings, roads, the LRT line, Gates A–E and car parks; day/night lighting that follows the simulated clock; and a congestion heatmap.
 - **Timeline:** 15:00–02:00 with event marks (gates open, sunset, show, end, last train). Use play, drag, or hold Z / X. After you use the timeline, the arrow keys and WASD still move the map; press U to go back to the overview.
 - **Places:** stations, hubs, gates, car parks, walk-outs, nearby bus stops, MRANTI Park and Park N' Ride. Each has a ring coloured by load. Click any label on the map, or use "More places…", to fly there.
+- **Plan an event with AI (top bar):** upload a poster or fill a form, confirm it, and get simulated what-if cases with a briefing. It needs the local agent (`python backend/server.py`). The public page shows the last saved run instead.
 - **Below the map:**
   - key figures
   - station and hub charts
@@ -42,6 +43,9 @@ Live page: https://claude.ai/artifact/1sQeJ2agjSJ5irFshB2KVu
 - `data/real_nights_bukit_jalil.json`: measured rail figures for Coldplay (22 Nov 2023) and Blackpink (4 Mar 2023).
 - `data/scenario.json`: the Coldplay scenario, built by the backend.
 - `backend/`: Python scripts that fetch data.gov.my ridership, measure each event night and build `data/scenario.json`. See `backend/README.md`.
+- `backend/agent/` and `backend/server.py`: the AI planner. It is a LangGraph agent with Gemini that reads an event photo or form, proposes what-if cases and runs each through the simulation. Start it with `python backend/server.py`; see `backend/README.md`.
+- `sim/okl-sim.js`: the crowd simulation, shared by the page and the AI planner.
+- `data/ai_latest.json`: the last AI planner run, shown on the public page.
 
 ## Run locally
 

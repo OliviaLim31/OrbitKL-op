@@ -1,0 +1,1502 @@
+{
+ "created": "2026-12-06T02:43:18+00:00",
+ "form": {
+  "title": "Coldplay, Music of the Spheres",
+  "date": "2023-11-22",
+  "venue": "TM Stadium Nasional, Bukit Jalil",
+  "tickets": 81812,
+  "gatesOpen": "17:00",
+  "showStart": "21:00",
+  "showEnd": "23:00",
+  "lastTrain": "01:00",
+  "weather": "rain",
+  "notes": "Bukit Jalil LRT extended to 1am; very limited parking"
+ },
+ "unsure": [],
+ "briefing": "Coldplay, Music of the Spheres: as planned, the release-wave plan leaves 22 fans missing a connection (against 3,868 without it); the precinct is cleared by 00:39 instead of 01:23. The hardest case is 'Encore runs 30 minutes late': even with the plan, 5,799 fans miss a connection, Bukit Jalil peaks at 71% of its holding space and the precinct is cleared by 01:09. Prepare for: Heavy rain at the exit (1,603 missed, Bukit Jalil 124%); Encore runs 30 minutes late (5,799 missed, Bukit Jalil 71%); Train fault: half the space on each train (2,587 missed, Bukit Jalil 129%); No extended LRT service (274 missed, Bukit Jalil 71%). These are simulated outcomes from estimated inputs; the LRT share comes from past nights at Bukit Jalil (data.gov.my).",
+ "results": [
+  {
+   "title": "As planned",
+   "why": "The event as confirmed, with the OrbitKL release-wave plan.",
+   "changes": {},
+   "id": 0,
+   "scenario": {
+    "_generated": {
+     "by": "backend/agent (planned scenario)",
+     "event": "Coldplay, Music of the Spheres, 2023-11-22",
+     "from_past_nights": "LRT share 0.380 and Bukit Jalil split 0.952, averaged over 2 measured nights",
+     "from_form": [
+      "tickets",
+      "times"
+     ]
+    },
+    "tickets": 81812,
+    "noShow": 0.05,
+    "answered": 0.61,
+    "flexible": 0.44,
+    "times": {
+     "gatesOpen": "17:00",
+     "showStart": "21:00",
+     "showEnd": "23:00",
+     "lastTrain": "01:00"
+    },
+    "modeShare": {
+     "LRT": 0.3802,
+     "Shuttle & bus": 0.1607,
+     "E-hailing": 0.2066,
+     "Car": 0.1951,
+     "Walk": 0.0574
+    },
+    "lrtTransfer": {
+     "Kelana Jaya, Monorail or MRT Kajang (board by 23:30)": 0.18,
+     "Ampang Line or MRT Putrajaya (board by 00:00)": 0.22,
+     "Direct on Sri Petaling Line (board by 01:00)": 0.6
+    },
+    "gateRate": 95,
+    "nodes": {
+     "bj": {
+      "name": "Bukit Jalil LRT",
+      "svc": 350,
+      "cap": 6000,
+      "walk": 10
+     },
+     "sp": {
+      "name": "Sri Petaling LRT",
+      "svc": 300,
+      "cap": 4000,
+      "walk": 18
+     },
+     "hub": {
+      "name": "Event shuttle hub",
+      "svc": {
+       "without": 110,
+       "with": 260
+      },
+      "cap": 2500,
+      "walk": 6
+     },
+     "eh": {
+      "name": "E-hailing hub, Endah Parade",
+      "svc": {
+       "without": 110,
+       "with": 170
+      },
+      "cap": 3000,
+      "walk": 18
+     }
+    },
+    "carExit": {
+     "without": 80,
+     "with": 80
+    },
+    "roadCap": 110,
+    "shuttleShift": 0.06,
+    "background": {
+     "officePeak": "18:00",
+     "officeLoad": 0.6,
+     "schoolEnds": [
+      "17:20",
+      "18:20"
+     ],
+     "schoolLoad": 0.35
+    },
+    "lrtSplit": {
+     "without": {
+      "bj": 0.9519,
+      "sp": 0.0481
+     },
+     "with": {
+      "N": {
+       "bj": 0.8,
+       "sp": 0.2
+      },
+      "S": {
+       "bj": 1,
+       "sp": 0
+      }
+     }
+    },
+    "commuters": {
+     "bj": 2650,
+     "sp": 1204,
+     "eveningShare": 0.45
+    },
+    "carParks": [
+     {
+      "id": "A",
+      "lots": 150,
+      "hubInPlan": true
+     },
+     {
+      "id": "B",
+      "lots": 907
+     },
+     {
+      "id": "C",
+      "lots": 1020
+     },
+     {
+      "id": "D",
+      "lots": 147
+     },
+     {
+      "id": "E",
+      "lots": 700
+     },
+     {
+      "id": "F",
+      "lots": 0
+     }
+    ],
+    "waves": [
+     0,
+     15,
+     30,
+     45,
+     60
+    ],
+    "waveShare": [
+     0.26,
+     0.22,
+     0.2,
+     0.17,
+     0.15
+    ],
+    "destinations": {
+     "KL city & KL Sentral": 0.26,
+     "Cheras": 0.15,
+     "Puchong": 0.13,
+     "Petaling Jaya": 0.11,
+     "Elsewhere": 0.35
+    },
+    "line": {
+     "trainCap": 1200,
+     "cityShareDirect": 0.5
+    }
+   },
+   "metrics": {
+    "without": {
+     "missed": 3868,
+     "cleared": "01:23",
+     "clearedMin": 623,
+     "bjPeak": 10890,
+     "bjPeakPct": 182,
+     "maxWaitMin": 96,
+     "offsiteCarsPeak": 3412,
+     "precinctPeak": 78935
+    },
+    "with": {
+     "missed": 22,
+     "cleared": "00:39",
+     "clearedMin": 579,
+     "bjPeak": 4265,
+     "bjPeakPct": 71,
+     "maxWaitMin": 17,
+     "offsiteCarsPeak": 3562,
+     "precinctPeak": 78936
+    },
+    "gateQueuePeak": 9891
+   }
+  },
+  {
+   "title": "Heavy rain at the exit",
+   "why": "Rain slows walking, cuts e-hailing supply and pushes drivers onto the train.",
+   "changes": {
+    "walkFactor": 1.5,
+    "ehailFactor": 0.6,
+    "lrtShare": 0.5
+   },
+   "id": 1,
+   "scenario": {
+    "_generated": {
+     "by": "backend/agent (planned scenario)",
+     "event": "Coldplay, Music of the Spheres, 2023-11-22",
+     "from_past_nights": "LRT share 0.380 and Bukit Jalil split 0.952, averaged over 2 measured nights",
+     "from_form": [
+      "tickets",
+      "times"
+     ]
+    },
+    "tickets": 81812,
+    "noShow": 0.05,
+    "answered": 0.61,
+    "flexible": 0.44,
+    "times": {
+     "gatesOpen": "17:00",
+     "showStart": "21:00",
+     "showEnd": "23:00",
+     "lastTrain": "01:00"
+    },
+    "modeShare": {
+     "LRT": 0.5,
+     "Shuttle & bus": 0.1296,
+     "E-hailing": 0.1667,
+     "Car": 0.1574,
+     "Walk": 0.0463
+    },
+    "lrtTransfer": {
+     "Kelana Jaya, Monorail or MRT Kajang (board by 23:30)": 0.18,
+     "Ampang Line or MRT Putrajaya (board by 00:00)": 0.22,
+     "Direct on Sri Petaling Line (board by 01:00)": 0.6
+    },
+    "gateRate": 95,
+    "nodes": {
+     "bj": {
+      "name": "Bukit Jalil LRT",
+      "svc": 350,
+      "cap": 6000,
+      "walk": 15
+     },
+     "sp": {
+      "name": "Sri Petaling LRT",
+      "svc": 300,
+      "cap": 4000,
+      "walk": 27
+     },
+     "hub": {
+      "name": "Event shuttle hub",
+      "svc": {
+       "without": 110,
+       "with": 260
+      },
+      "cap": 2500,
+      "walk": 9
+     },
+     "eh": {
+      "name": "E-hailing hub, Endah Parade",
+      "svc": {
+       "without": 66,
+       "with": 102
+      },
+      "cap": 3000,
+      "walk": 27
+     }
+    },
+    "carExit": {
+     "without": 80,
+     "with": 80
+    },
+    "roadCap": 110,
+    "shuttleShift": 0.06,
+    "background": {
+     "officePeak": "18:00",
+     "officeLoad": 0.6,
+     "schoolEnds": [
+      "17:20",
+      "18:20"
+     ],
+     "schoolLoad": 0.35
+    },
+    "lrtSplit": {
+     "without": {
+      "bj": 0.9519,
+      "sp": 0.0481
+     },
+     "with": {
+      "N": {
+       "bj": 0.8,
+       "sp": 0.2
+      },
+      "S": {
+       "bj": 1,
+       "sp": 0
+      }
+     }
+    },
+    "commuters": {
+     "bj": 2650,
+     "sp": 1204,
+     "eveningShare": 0.45
+    },
+    "carParks": [
+     {
+      "id": "A",
+      "lots": 150,
+      "hubInPlan": true
+     },
+     {
+      "id": "B",
+      "lots": 907
+     },
+     {
+      "id": "C",
+      "lots": 1020
+     },
+     {
+      "id": "D",
+      "lots": 147
+     },
+     {
+      "id": "E",
+      "lots": 700
+     },
+     {
+      "id": "F",
+      "lots": 0
+     }
+    ],
+    "waves": [
+     0,
+     15,
+     30,
+     45,
+     60
+    ],
+    "waveShare": [
+     0.26,
+     0.22,
+     0.2,
+     0.17,
+     0.15
+    ],
+    "destinations": {
+     "KL city & KL Sentral": 0.26,
+     "Cheras": 0.15,
+     "Puchong": 0.13,
+     "Petaling Jaya": 0.11,
+     "Elsewhere": 0.35
+    },
+    "line": {
+     "trainCap": 1200,
+     "cityShareDirect": 0.5
+    }
+   },
+   "metrics": {
+    "without": {
+     "missed": 7951,
+     "cleared": "02:00",
+     "clearedMin": 660,
+     "bjPeak": 17488,
+     "bjPeakPct": 291,
+     "maxWaitMin": 141,
+     "offsiteCarsPeak": 2198,
+     "precinctPeak": 78922
+    },
+    "with": {
+     "missed": 1603,
+     "cleared": "01:14",
+     "clearedMin": 614,
+     "bjPeak": 7451,
+     "bjPeakPct": 124,
+     "maxWaitMin": 39,
+     "offsiteCarsPeak": 2347,
+     "precinctPeak": 78919
+    },
+    "gateQueuePeak": 9891
+   }
+  },
+  {
+   "title": "Encore runs 30 minutes late",
+   "why": "A late finish squeezes the time left before the transfer cut-offs and the last train.",
+   "changes": {
+    "showEndDelayMin": 30.0
+   },
+   "id": 2,
+   "scenario": {
+    "_generated": {
+     "by": "backend/agent (planned scenario)",
+     "event": "Coldplay, Music of the Spheres, 2023-11-22",
+     "from_past_nights": "LRT share 0.380 and Bukit Jalil split 0.952, averaged over 2 measured nights",
+     "from_form": [
+      "tickets",
+      "times"
+     ]
+    },
+    "tickets": 81812,
+    "noShow": 0.05,
+    "answered": 0.61,
+    "flexible": 0.44,
+    "times": {
+     "gatesOpen": "17:00",
+     "showStart": "21:00",
+     "showEnd": "23:30",
+     "lastTrain": "01:00"
+    },
+    "modeShare": {
+     "LRT": 0.3802,
+     "Shuttle & bus": 0.1607,
+     "E-hailing": 0.2066,
+     "Car": 0.1951,
+     "Walk": 0.0574
+    },
+    "lrtTransfer": {
+     "Kelana Jaya, Monorail or MRT Kajang (board by 23:30)": 0.18,
+     "Ampang Line or MRT Putrajaya (board by 00:00)": 0.22,
+     "Direct on Sri Petaling Line (board by 01:00)": 0.6
+    },
+    "gateRate": 95,
+    "nodes": {
+     "bj": {
+      "name": "Bukit Jalil LRT",
+      "svc": 350,
+      "cap": 6000,
+      "walk": 10
+     },
+     "sp": {
+      "name": "Sri Petaling LRT",
+      "svc": 300,
+      "cap": 4000,
+      "walk": 18
+     },
+     "hub": {
+      "name": "Event shuttle hub",
+      "svc": {
+       "without": 110,
+       "with": 260
+      },
+      "cap": 2500,
+      "walk": 6
+     },
+     "eh": {
+      "name": "E-hailing hub, Endah Parade",
+      "svc": {
+       "without": 110,
+       "with": 170
+      },
+      "cap": 3000,
+      "walk": 18
+     }
+    },
+    "carExit": {
+     "without": 80,
+     "with": 80
+    },
+    "roadCap": 110,
+    "shuttleShift": 0.06,
+    "background": {
+     "officePeak": "18:00",
+     "officeLoad": 0.6,
+     "schoolEnds": [
+      "17:20",
+      "18:20"
+     ],
+     "schoolLoad": 0.35
+    },
+    "lrtSplit": {
+     "without": {
+      "bj": 0.9519,
+      "sp": 0.0481
+     },
+     "with": {
+      "N": {
+       "bj": 0.8,
+       "sp": 0.2
+      },
+      "S": {
+       "bj": 1,
+       "sp": 0
+      }
+     }
+    },
+    "commuters": {
+     "bj": 2650,
+     "sp": 1204,
+     "eveningShare": 0.45
+    },
+    "carParks": [
+     {
+      "id": "A",
+      "lots": 150,
+      "hubInPlan": true
+     },
+     {
+      "id": "B",
+      "lots": 907
+     },
+     {
+      "id": "C",
+      "lots": 1020
+     },
+     {
+      "id": "D",
+      "lots": 147
+     },
+     {
+      "id": "E",
+      "lots": 700
+     },
+     {
+      "id": "F",
+      "lots": 0
+     }
+    ],
+    "waves": [
+     0,
+     15,
+     30,
+     45,
+     60
+    ],
+    "waveShare": [
+     0.26,
+     0.22,
+     0.2,
+     0.17,
+     0.15
+    ],
+    "destinations": {
+     "KL city & KL Sentral": 0.26,
+     "Cheras": 0.15,
+     "Puchong": 0.13,
+     "Petaling Jaya": 0.11,
+     "Elsewhere": 0.35
+    },
+    "line": {
+     "trainCap": 1200,
+     "cityShareDirect": 0.5
+    }
+   },
+   "metrics": {
+    "without": {
+     "missed": 8516,
+     "cleared": "01:53",
+     "clearedMin": 653,
+     "bjPeak": 10835,
+     "bjPeakPct": 181,
+     "maxWaitMin": 96,
+     "offsiteCarsPeak": 3420,
+     "precinctPeak": 79037
+    },
+    "with": {
+     "missed": 5799,
+     "cleared": "01:09",
+     "clearedMin": 609,
+     "bjPeak": 4242,
+     "bjPeakPct": 71,
+     "maxWaitMin": 17,
+     "offsiteCarsPeak": 3569,
+     "precinctPeak": 79038
+    },
+    "gateQueuePeak": 9891
+   }
+  },
+  {
+   "title": "Train fault: half the space on each train",
+   "why": "A shorter or crowded train halves how many people each departure takes.",
+   "changes": {
+    "trainCapFactor": 0.5
+   },
+   "id": 3,
+   "scenario": {
+    "_generated": {
+     "by": "backend/agent (planned scenario)",
+     "event": "Coldplay, Music of the Spheres, 2023-11-22",
+     "from_past_nights": "LRT share 0.380 and Bukit Jalil split 0.952, averaged over 2 measured nights",
+     "from_form": [
+      "tickets",
+      "times"
+     ]
+    },
+    "tickets": 81812,
+    "noShow": 0.05,
+    "answered": 0.61,
+    "flexible": 0.44,
+    "times": {
+     "gatesOpen": "17:00",
+     "showStart": "21:00",
+     "showEnd": "23:00",
+     "lastTrain": "01:00"
+    },
+    "modeShare": {
+     "LRT": 0.3802,
+     "Shuttle & bus": 0.1607,
+     "E-hailing": 0.2066,
+     "Car": 0.1951,
+     "Walk": 0.0574
+    },
+    "lrtTransfer": {
+     "Kelana Jaya, Monorail or MRT Kajang (board by 23:30)": 0.18,
+     "Ampang Line or MRT Putrajaya (board by 00:00)": 0.22,
+     "Direct on Sri Petaling Line (board by 01:00)": 0.6
+    },
+    "gateRate": 95,
+    "nodes": {
+     "bj": {
+      "name": "Bukit Jalil LRT",
+      "svc": 350,
+      "cap": 6000,
+      "walk": 10
+     },
+     "sp": {
+      "name": "Sri Petaling LRT",
+      "svc": 300,
+      "cap": 4000,
+      "walk": 18
+     },
+     "hub": {
+      "name": "Event shuttle hub",
+      "svc": {
+       "without": 110,
+       "with": 260
+      },
+      "cap": 2500,
+      "walk": 6
+     },
+     "eh": {
+      "name": "E-hailing hub, Endah Parade",
+      "svc": {
+       "without": 110,
+       "with": 170
+      },
+      "cap": 3000,
+      "walk": 18
+     }
+    },
+    "carExit": {
+     "without": 80,
+     "with": 80
+    },
+    "roadCap": 110,
+    "shuttleShift": 0.06,
+    "background": {
+     "officePeak": "18:00",
+     "officeLoad": 0.6,
+     "schoolEnds": [
+      "17:20",
+      "18:20"
+     ],
+     "schoolLoad": 0.35
+    },
+    "lrtSplit": {
+     "without": {
+      "bj": 0.9519,
+      "sp": 0.0481
+     },
+     "with": {
+      "N": {
+       "bj": 0.8,
+       "sp": 0.2
+      },
+      "S": {
+       "bj": 1,
+       "sp": 0
+      }
+     }
+    },
+    "commuters": {
+     "bj": 2650,
+     "sp": 1204,
+     "eveningShare": 0.45
+    },
+    "carParks": [
+     {
+      "id": "A",
+      "lots": 150,
+      "hubInPlan": true
+     },
+     {
+      "id": "B",
+      "lots": 907
+     },
+     {
+      "id": "C",
+      "lots": 1020
+     },
+     {
+      "id": "D",
+      "lots": 147
+     },
+     {
+      "id": "E",
+      "lots": 700
+     },
+     {
+      "id": "F",
+      "lots": 0
+     }
+    ],
+    "waves": [
+     0,
+     15,
+     30,
+     45,
+     60
+    ],
+    "waveShare": [
+     0.26,
+     0.22,
+     0.2,
+     0.17,
+     0.15
+    ],
+    "destinations": {
+     "KL city & KL Sentral": 0.26,
+     "Cheras": 0.15,
+     "Puchong": 0.13,
+     "Petaling Jaya": 0.11,
+     "Elsewhere": 0.35
+    },
+    "line": {
+     "trainCap": 600,
+     "cityShareDirect": 0.5
+    }
+   },
+   "metrics": {
+    "without": {
+     "missed": 9635,
+     "cleared": "02:00",
+     "clearedMin": 660,
+     "bjPeak": 17065,
+     "bjPeakPct": 284,
+     "maxWaitMin": 96,
+     "offsiteCarsPeak": 3412,
+     "precinctPeak": 78935
+    },
+    "with": {
+     "missed": 2587,
+     "cleared": "00:59",
+     "clearedMin": 599,
+     "bjPeak": 7737,
+     "bjPeakPct": 129,
+     "maxWaitMin": 61,
+     "offsiteCarsPeak": 3562,
+     "precinctPeak": 78936
+    },
+    "gateQueuePeak": 9891
+   }
+  },
+  {
+   "title": "Full house: every ticket holder comes",
+   "why": "No no-shows is the worst case for every queue.",
+   "changes": {
+    "turnout": 1.0
+   },
+   "id": 4,
+   "scenario": {
+    "_generated": {
+     "by": "backend/agent (planned scenario)",
+     "event": "Coldplay, Music of the Spheres, 2023-11-22",
+     "from_past_nights": "LRT share 0.380 and Bukit Jalil split 0.952, averaged over 2 measured nights",
+     "from_form": [
+      "tickets",
+      "times"
+     ]
+    },
+    "tickets": 81812,
+    "noShow": 0.0,
+    "answered": 0.61,
+    "flexible": 0.44,
+    "times": {
+     "gatesOpen": "17:00",
+     "showStart": "21:00",
+     "showEnd": "23:00",
+     "lastTrain": "01:00"
+    },
+    "modeShare": {
+     "LRT": 0.3802,
+     "Shuttle & bus": 0.1607,
+     "E-hailing": 0.2066,
+     "Car": 0.1951,
+     "Walk": 0.0574
+    },
+    "lrtTransfer": {
+     "Kelana Jaya, Monorail or MRT Kajang (board by 23:30)": 0.18,
+     "Ampang Line or MRT Putrajaya (board by 00:00)": 0.22,
+     "Direct on Sri Petaling Line (board by 01:00)": 0.6
+    },
+    "gateRate": 95,
+    "nodes": {
+     "bj": {
+      "name": "Bukit Jalil LRT",
+      "svc": 350,
+      "cap": 6000,
+      "walk": 10
+     },
+     "sp": {
+      "name": "Sri Petaling LRT",
+      "svc": 300,
+      "cap": 4000,
+      "walk": 18
+     },
+     "hub": {
+      "name": "Event shuttle hub",
+      "svc": {
+       "without": 110,
+       "with": 260
+      },
+      "cap": 2500,
+      "walk": 6
+     },
+     "eh": {
+      "name": "E-hailing hub, Endah Parade",
+      "svc": {
+       "without": 110,
+       "with": 170
+      },
+      "cap": 3000,
+      "walk": 18
+     }
+    },
+    "carExit": {
+     "without": 80,
+     "with": 80
+    },
+    "roadCap": 110,
+    "shuttleShift": 0.06,
+    "background": {
+     "officePeak": "18:00",
+     "officeLoad": 0.6,
+     "schoolEnds": [
+      "17:20",
+      "18:20"
+     ],
+     "schoolLoad": 0.35
+    },
+    "lrtSplit": {
+     "without": {
+      "bj": 0.9519,
+      "sp": 0.0481
+     },
+     "with": {
+      "N": {
+       "bj": 0.8,
+       "sp": 0.2
+      },
+      "S": {
+       "bj": 1,
+       "sp": 0
+      }
+     }
+    },
+    "commuters": {
+     "bj": 2650,
+     "sp": 1204,
+     "eveningShare": 0.45
+    },
+    "carParks": [
+     {
+      "id": "A",
+      "lots": 150,
+      "hubInPlan": true
+     },
+     {
+      "id": "B",
+      "lots": 907
+     },
+     {
+      "id": "C",
+      "lots": 1020
+     },
+     {
+      "id": "D",
+      "lots": 147
+     },
+     {
+      "id": "E",
+      "lots": 700
+     },
+     {
+      "id": "F",
+      "lots": 0
+     }
+    ],
+    "waves": [
+     0,
+     15,
+     30,
+     45,
+     60
+    ],
+    "waveShare": [
+     0.26,
+     0.22,
+     0.2,
+     0.17,
+     0.15
+    ],
+    "destinations": {
+     "KL city & KL Sentral": 0.26,
+     "Cheras": 0.15,
+     "Puchong": 0.13,
+     "Petaling Jaya": 0.11,
+     "Elsewhere": 0.35
+    },
+    "line": {
+     "trainCap": 1200,
+     "cityShareDirect": 0.5
+    }
+   },
+   "metrics": {
+    "without": {
+     "missed": 4416,
+     "cleared": "01:30",
+     "clearedMin": 630,
+     "bjPeak": 12032,
+     "bjPeakPct": 201,
+     "maxWaitMin": 103,
+     "offsiteCarsPeak": 3742,
+     "precinctPeak": 83006
+    },
+    "with": {
+     "missed": 24,
+     "cleared": "00:43",
+     "clearedMin": 583,
+     "bjPeak": 4779,
+     "bjPeakPct": 80,
+     "maxWaitMin": 19,
+     "offsiteCarsPeak": 3892,
+     "precinctPeak": 83006
+    },
+    "gateQueuePeak": 12171
+   }
+  },
+  {
+   "title": "More fans drive",
+   "why": "If parking is believed to be available, more fans drive and the roads and car parks fill.",
+   "changes": {
+    "carShare": 0.3
+   },
+   "id": 5,
+   "scenario": {
+    "_generated": {
+     "by": "backend/agent (planned scenario)",
+     "event": "Coldplay, Music of the Spheres, 2023-11-22",
+     "from_past_nights": "LRT share 0.380 and Bukit Jalil split 0.952, averaged over 2 measured nights",
+     "from_form": [
+      "tickets",
+      "times"
+     ]
+    },
+    "tickets": 81812,
+    "noShow": 0.05,
+    "answered": 0.61,
+    "flexible": 0.44,
+    "times": {
+     "gatesOpen": "17:00",
+     "showStart": "21:00",
+     "showEnd": "23:00",
+     "lastTrain": "01:00"
+    },
+    "modeShare": {
+     "LRT": 0.3306,
+     "Shuttle & bus": 0.1398,
+     "E-hailing": 0.1797,
+     "Car": 0.3,
+     "Walk": 0.0499
+    },
+    "lrtTransfer": {
+     "Kelana Jaya, Monorail or MRT Kajang (board by 23:30)": 0.18,
+     "Ampang Line or MRT Putrajaya (board by 00:00)": 0.22,
+     "Direct on Sri Petaling Line (board by 01:00)": 0.6
+    },
+    "gateRate": 95,
+    "nodes": {
+     "bj": {
+      "name": "Bukit Jalil LRT",
+      "svc": 350,
+      "cap": 6000,
+      "walk": 10
+     },
+     "sp": {
+      "name": "Sri Petaling LRT",
+      "svc": 300,
+      "cap": 4000,
+      "walk": 18
+     },
+     "hub": {
+      "name": "Event shuttle hub",
+      "svc": {
+       "without": 110,
+       "with": 260
+      },
+      "cap": 2500,
+      "walk": 6
+     },
+     "eh": {
+      "name": "E-hailing hub, Endah Parade",
+      "svc": {
+       "without": 110,
+       "with": 170
+      },
+      "cap": 3000,
+      "walk": 18
+     }
+    },
+    "carExit": {
+     "without": 80,
+     "with": 80
+    },
+    "roadCap": 110,
+    "shuttleShift": 0.06,
+    "background": {
+     "officePeak": "18:00",
+     "officeLoad": 0.6,
+     "schoolEnds": [
+      "17:20",
+      "18:20"
+     ],
+     "schoolLoad": 0.35
+    },
+    "lrtSplit": {
+     "without": {
+      "bj": 0.9519,
+      "sp": 0.0481
+     },
+     "with": {
+      "N": {
+       "bj": 0.8,
+       "sp": 0.2
+      },
+      "S": {
+       "bj": 1,
+       "sp": 0
+      }
+     }
+    },
+    "commuters": {
+     "bj": 2650,
+     "sp": 1204,
+     "eveningShare": 0.45
+    },
+    "carParks": [
+     {
+      "id": "A",
+      "lots": 150,
+      "hubInPlan": true
+     },
+     {
+      "id": "B",
+      "lots": 907
+     },
+     {
+      "id": "C",
+      "lots": 1020
+     },
+     {
+      "id": "D",
+      "lots": 147
+     },
+     {
+      "id": "E",
+      "lots": 700
+     },
+     {
+      "id": "F",
+      "lots": 0
+     }
+    ],
+    "waves": [
+     0,
+     15,
+     30,
+     45,
+     60
+    ],
+    "waveShare": [
+     0.26,
+     0.22,
+     0.2,
+     0.17,
+     0.15
+    ],
+    "destinations": {
+     "KL city & KL Sentral": 0.26,
+     "Cheras": 0.15,
+     "Puchong": 0.13,
+     "Petaling Jaya": 0.11,
+     "Elsewhere": 0.35
+    },
+    "line": {
+     "trainCap": 1200,
+     "cityShareDirect": 0.5
+    }
+   },
+   "metrics": {
+    "without": {
+     "missed": 2523,
+     "cleared": "01:06",
+     "clearedMin": 606,
+     "bjPeak": 8099,
+     "bjPeakPct": 135,
+     "maxWaitMin": 79,
+     "offsiteCarsPeak": 6791,
+     "precinctPeak": 78925
+    },
+    "with": {
+     "missed": 19,
+     "cleared": "00:45",
+     "clearedMin": 585,
+     "bjPeak": 2754,
+     "bjPeakPct": 46,
+     "maxWaitMin": 11,
+     "offsiteCarsPeak": 6941,
+     "precinctPeak": 78925
+    },
+    "gateQueuePeak": 9891
+   }
+  },
+  {
+   "title": "Faregates at Bukit Jalil slow down",
+   "why": "A ticketing fault or crowd control at the faregates cuts how fast people reach the platform.",
+   "changes": {
+    "bjAccessFactor": 0.6
+   },
+   "id": 6,
+   "scenario": {
+    "_generated": {
+     "by": "backend/agent (planned scenario)",
+     "event": "Coldplay, Music of the Spheres, 2023-11-22",
+     "from_past_nights": "LRT share 0.380 and Bukit Jalil split 0.952, averaged over 2 measured nights",
+     "from_form": [
+      "tickets",
+      "times"
+     ]
+    },
+    "tickets": 81812,
+    "noShow": 0.05,
+    "answered": 0.61,
+    "flexible": 0.44,
+    "times": {
+     "gatesOpen": "17:00",
+     "showStart": "21:00",
+     "showEnd": "23:00",
+     "lastTrain": "01:00"
+    },
+    "modeShare": {
+     "LRT": 0.3802,
+     "Shuttle & bus": 0.1607,
+     "E-hailing": 0.2066,
+     "Car": 0.1951,
+     "Walk": 0.0574
+    },
+    "lrtTransfer": {
+     "Kelana Jaya, Monorail or MRT Kajang (board by 23:30)": 0.18,
+     "Ampang Line or MRT Putrajaya (board by 00:00)": 0.22,
+     "Direct on Sri Petaling Line (board by 01:00)": 0.6
+    },
+    "gateRate": 95,
+    "nodes": {
+     "bj": {
+      "name": "Bukit Jalil LRT",
+      "svc": 210,
+      "cap": 6000,
+      "walk": 10
+     },
+     "sp": {
+      "name": "Sri Petaling LRT",
+      "svc": 300,
+      "cap": 4000,
+      "walk": 18
+     },
+     "hub": {
+      "name": "Event shuttle hub",
+      "svc": {
+       "without": 110,
+       "with": 260
+      },
+      "cap": 2500,
+      "walk": 6
+     },
+     "eh": {
+      "name": "E-hailing hub, Endah Parade",
+      "svc": {
+       "without": 110,
+       "with": 170
+      },
+      "cap": 3000,
+      "walk": 18
+     }
+    },
+    "carExit": {
+     "without": 80,
+     "with": 80
+    },
+    "roadCap": 110,
+    "shuttleShift": 0.06,
+    "background": {
+     "officePeak": "18:00",
+     "officeLoad": 0.6,
+     "schoolEnds": [
+      "17:20",
+      "18:20"
+     ],
+     "schoolLoad": 0.35
+    },
+    "lrtSplit": {
+     "without": {
+      "bj": 0.9519,
+      "sp": 0.0481
+     },
+     "with": {
+      "N": {
+       "bj": 0.8,
+       "sp": 0.2
+      },
+      "S": {
+       "bj": 1,
+       "sp": 0
+      }
+     }
+    },
+    "commuters": {
+     "bj": 2650,
+     "sp": 1204,
+     "eveningShare": 0.45
+    },
+    "carParks": [
+     {
+      "id": "A",
+      "lots": 150,
+      "hubInPlan": true
+     },
+     {
+      "id": "B",
+      "lots": 907
+     },
+     {
+      "id": "C",
+      "lots": 1020
+     },
+     {
+      "id": "D",
+      "lots": 147
+     },
+     {
+      "id": "E",
+      "lots": 700
+     },
+     {
+      "id": "F",
+      "lots": 0
+     }
+    ],
+    "waves": [
+     0,
+     15,
+     30,
+     45,
+     60
+    ],
+    "waveShare": [
+     0.26,
+     0.22,
+     0.2,
+     0.17,
+     0.15
+    ],
+    "destinations": {
+     "KL city & KL Sentral": 0.26,
+     "Cheras": 0.15,
+     "Puchong": 0.13,
+     "Petaling Jaya": 0.11,
+     "Elsewhere": 0.35
+    },
+    "line": {
+     "trainCap": 1200,
+     "cityShareDirect": 0.5
+    }
+   },
+   "metrics": {
+    "without": {
+     "missed": 5002,
+     "cleared": "01:23",
+     "clearedMin": 623,
+     "bjPeak": 12851,
+     "bjPeakPct": 214,
+     "maxWaitMin": 96,
+     "offsiteCarsPeak": 3412,
+     "precinctPeak": 78935
+    },
+    "with": {
+     "missed": 22,
+     "cleared": "00:39",
+     "clearedMin": 579,
+     "bjPeak": 4699,
+     "bjPeakPct": 78,
+     "maxWaitMin": 20,
+     "offsiteCarsPeak": 3562,
+     "precinctPeak": 78936
+    },
+    "gateQueuePeak": 9891
+   }
+  },
+  {
+   "title": "No extended LRT service",
+   "why": "If the later service is not confirmed, the last train leaves at midnight.",
+   "changes": {
+    "lastTrain": "00:00"
+   },
+   "id": 7,
+   "scenario": {
+    "_generated": {
+     "by": "backend/agent (planned scenario)",
+     "event": "Coldplay, Music of the Spheres, 2023-11-22",
+     "from_past_nights": "LRT share 0.380 and Bukit Jalil split 0.952, averaged over 2 measured nights",
+     "from_form": [
+      "tickets",
+      "times"
+     ]
+    },
+    "tickets": 81812,
+    "noShow": 0.05,
+    "answered": 0.61,
+    "flexible": 0.44,
+    "times": {
+     "gatesOpen": "17:00",
+     "showStart": "21:00",
+     "showEnd": "23:00",
+     "lastTrain": "00:00"
+    },
+    "modeShare": {
+     "LRT": 0.3802,
+     "Shuttle & bus": 0.1607,
+     "E-hailing": 0.2066,
+     "Car": 0.1951,
+     "Walk": 0.0574
+    },
+    "lrtTransfer": {
+     "Kelana Jaya, Monorail or MRT Kajang (board by 23:30)": 0.18,
+     "Ampang Line or MRT Putrajaya (board by 00:00)": 0.22,
+     "Direct on Sri Petaling Line (board by 01:00)": 0.6
+    },
+    "gateRate": 95,
+    "nodes": {
+     "bj": {
+      "name": "Bukit Jalil LRT",
+      "svc": 350,
+      "cap": 6000,
+      "walk": 10
+     },
+     "sp": {
+      "name": "Sri Petaling LRT",
+      "svc": 300,
+      "cap": 4000,
+      "walk": 18
+     },
+     "hub": {
+      "name": "Event shuttle hub",
+      "svc": {
+       "without": 110,
+       "with": 260
+      },
+      "cap": 2500,
+      "walk": 6
+     },
+     "eh": {
+      "name": "E-hailing hub, Endah Parade",
+      "svc": {
+       "without": 110,
+       "with": 170
+      },
+      "cap": 3000,
+      "walk": 18
+     }
+    },
+    "carExit": {
+     "without": 80,
+     "with": 80
+    },
+    "roadCap": 110,
+    "shuttleShift": 0.06,
+    "background": {
+     "officePeak": "18:00",
+     "officeLoad": 0.6,
+     "schoolEnds": [
+      "17:20",
+      "18:20"
+     ],
+     "schoolLoad": 0.35
+    },
+    "lrtSplit": {
+     "without": {
+      "bj": 0.9519,
+      "sp": 0.0481
+     },
+     "with": {
+      "N": {
+       "bj": 0.8,
+       "sp": 0.2
+      },
+      "S": {
+       "bj": 1,
+       "sp": 0
+      }
+     }
+    },
+    "commuters": {
+     "bj": 2650,
+     "sp": 1204,
+     "eveningShare": 0.45
+    },
+    "carParks": [
+     {
+      "id": "A",
+      "lots": 150,
+      "hubInPlan": true
+     },
+     {
+      "id": "B",
+      "lots": 907
+     },
+     {
+      "id": "C",
+      "lots": 1020
+     },
+     {
+      "id": "D",
+      "lots": 147
+     },
+     {
+      "id": "E",
+      "lots": 700
+     },
+     {
+      "id": "F",
+      "lots": 0
+     }
+    ],
+    "waves": [
+     0,
+     15,
+     30,
+     45,
+     60
+    ],
+    "waveShare": [
+     0.26,
+     0.22,
+     0.2,
+     0.17,
+     0.15
+    ],
+    "destinations": {
+     "KL city & KL Sentral": 0.26,
+     "Cheras": 0.15,
+     "Puchong": 0.13,
+     "Petaling Jaya": 0.11,
+     "Elsewhere": 0.35
+    },
+    "line": {
+     "trainCap": 1200,
+     "cityShareDirect": 0.5
+    }
+   },
+   "metrics": {
+    "without": {
+     "missed": 6675,
+     "cleared": "02:00",
+     "clearedMin": 660,
+     "bjPeak": 10890,
+     "bjPeakPct": 182,
+     "maxWaitMin": 96,
+     "offsiteCarsPeak": 3412,
+     "precinctPeak": 78935
+    },
+    "with": {
+     "missed": 274,
+     "cleared": "02:00",
+     "clearedMin": 660,
+     "bjPeak": 4265,
+     "bjPeakPct": 71,
+     "maxWaitMin": 17,
+     "offsiteCarsPeak": 3562,
+     "precinctPeak": 78936
+    },
+    "gateQueuePeak": 9891
+   }
+  }
+ ],
+ "gemini_steps": [],
+ "model": null,
+ "notes": []
+}
